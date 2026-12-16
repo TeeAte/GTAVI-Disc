@@ -1,6 +1,28 @@
-# GTA VI · Disc Studio
+# GTA VI · Disc 复原
 
-用于制作 GTA VI 同人收藏碟面和预切标签纸的离线编辑器。用 Chrome 打开 [index.html](index.html) 即可编辑，无需启动服务器。直接打印可从下表选择透明 PNG。
+一个用于设计圆形光盘标签的离线编辑器，内含三套 GTA VI 同人排版。用 Chrome 打开 [index.html](index.html) 即可编辑，无需启动服务器。
+
+> **非官方同人项目 · Unofficial fan project**
+> 本项目由个人独立制作，与 Rockstar Games、Take-Two Interactive、Sony Interactive Entertainment、ESRB 及 Blu-ray Disc Association 无隶属关系，未获上述机构的官方授权、认可或赞助。项目不含游戏程序或可运行的游戏数据。
+> This independent fan project is not affiliated with, endorsed by, sponsored by, or licensed by the rights holders. No rights to third-party artwork, logos, or trademarks are granted here.
+
+## 版权、商标与使用范围
+
+- **碟面示意**　三个版本仅为个人收藏设计。图中的 `PPSA 06196` 和 `66196-1` 是虚构编号。环形授权文字、产地、版权年份、评级及介质标志用于模拟排版，不证明实物来源、官方授权、评级或介质认证。请勿将成品冒充正版游戏、官方包装或授权商品销售、展示或分发。
+- **第三方素材**　游戏名称、角色、原画、商标、评级图标、介质标志及实拍照片的权利归各自权利人。[素材来源](#素材与参考)用于注明出处，不能代替转载、改编或再分发许可。个人收藏、免费分享和标注作者都不自动取得这些权利。使用前请核对适用条款，包括 [Take-Two 服务条款第 2 节](https://www.take2games.com/legal/en-US/) 和 [ESRB 使用条款](https://www.esrb.org/terms-of-use/)。
+- **代码与依赖**　仓库尚未为原创代码或排版授予开源许可。公开可见不等于可以任意复制、修改或分发，平台条款及适用法律另有规定的情形除外。详见 [GitHub 仓库许可说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。[MIT 许可](src/LICENSE.md) 仅适用于随附的 pdf-lib。编辑器调用本机字体，未附带字体文件。
+- **权利反馈**　如需更正署名或请求移除内容，请通过仓库 Issues（如已启用）或维护者公开的联系方式提供文件路径、原作链接及具体诉求。请勿在公开讨论中提交身份证件或其他敏感材料。
+
+## 公开发布前检查
+
+**当前完整版本含第三方原图和可打印成品，尚未确认这些文件的公开再分发许可。** 若只计划公开编辑器，建议在独立目录中准备使用自有素材的版本，完成以下检查后再发布。
+
+1. 核对 `assets/` 中每张图片和标志的许可，包括仅用于对照的 `5View.png`。未确认可公开分发的文件应移出公开版本或换为有授权的素材。
+2. 检查 `designs/*.json` 的图层、文字和 `extra` 字段。导入图片可能以 Base64 存入项目。替换后运行 `python3 src/pack.py` 重建 `src/assets.js`，该文件也嵌入了原图与标志。
+3. 重新生成或移除 `exports/`、`previews/` 及下方展示图，核对 README、发布附件与截图。重新打开编辑器，确认三个预设能正常加载。
+4. 检查待发布分支的完整历史。原始提交已包含上述素材，删除工作区文件或新增 `.gitignore` 不会移除旧版本。若采用新的公开仓库，只复制已核验文件并重新初始化，保留本地原仓库，不复制其 `.git/`。
+
+## 本地设计与印刷文件
 
 | A1 · 日落双人组 | A2 · 蒙面行动 | A3 · 海滩夕阳 |
 | :---: | :---: | :---: |
@@ -42,16 +64,13 @@
 python3 src/pack.py
 ```
 
-重新打开编辑器，检查三个版本并按需重新导出 PNG。打包脚本不会更新成品或局部预览。提交改动时请一并保留更新后的 `src/assets.js`，方便检出仓库后直接离线使用。
+重新打开编辑器，检查三个版本并按需重新导出 PNG。打包脚本不会更新成品或局部预览。离线运行依赖更新后的 `src/assets.js`，公开前需同时核验包内素材。
 
 ## 素材与参考
 
-本项目是个人同人设计。碟面的编号、授权及产地文字仅作视觉复刻。PDF 导出使用本地 pdf-lib，详见 [MIT 许可](src/LICENSE.md)。该许可仅适用于该依赖。
-
-
-- [Rockstar 原画](https://www.rockstargames.com/VI/media/artwork-wallpapers) 提供 Jason_and_Lucia_01 系列，原版选用 3840 方图。下载直链见 assets/sources.txt。[ESRB 评级页](https://www.esrb.org/ratings/41627/grand-theft-auto-vi/) 对应 Rockstar 官网的 esrb.svg。
-- Downloads 提供 Jason_and_Lucia_Robbery_square.jpg 和 Jason_and_Lucia_Beach_square.jpg，分别用于蒙面和海滩版。
-- [GTA VI 矢量标志](https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_VI_logo.svg) 与 [Rockstar 标志](https://commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg) 来自 Wikimedia Commons。PS、PS5、备用单色 Rockstar 来自 [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0)。商标和原画归各自权利人所有。
-- [GTA V PS5 正面实拍](https://shop.app/products/8061741695075/grand-theft-auto-v-sony-playstation-5-ps5-2022-disc-only?variantId=44347492597859) 是 A 的布局参考，左右分置评级和标题，底部蓝线分隔平台标识。左下采用 [Ultra HD Blu-ray 矢量标志](https://commons.wikimedia.org/wiki/File:Ultra_HD_Blu-ray_(logo).svg)，在编辑器中反白，作为参考碟的装饰元素。实物介质仍为 DVD-R。右下的 PPSA 06196 和 66196-1 均为虚构占位编号。上沿授权与奥地利产地文字仿照参考照片，仅作版式复刻，不代表实际授权或产地。该层可单独调整弧线内缩、字距和字号。版权行使用 2026 和 GTA VI 名称，仿照 GTA V 参考碟编排，未核实 GTA VI 原盘版权行。参考照片未用于成品。
-
-A 的三个版本均按用户标注的 GTA V 北美实碟照片重排 PS5 下方五行英文，第一行使用独立 PS 和 PS5 矢量图层。该段保留参考盘中的 Blu-ray 商标说明，仅用于版式复刻。预览局部见 previews/PS5-detail.png。
+| 内容 | 来源与用途 |
+| --- | --- |
+| 游戏原画 | [Rockstar 官方图库](https://www.rockstargames.com/VI/media/artwork-wallpapers) 的 `Jason_and_Lucia_01_tablet.jpg` 用于 A1。A2 和 A3 使用本地提供的 `Jason_and_Lucia_Robbery_square.jpg` 和 `Jason_and_Lucia_Beach_square.jpg`。部分原始链接见[下载记录](assets/sources.txt)。 |
+| 游戏与品牌标志 | Wikimedia Commons 的 [GTA VI 标志](https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_VI_logo.svg) 和 [Rockstar 标志](https://commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg)。PlayStation、PS5 和单色 Rockstar 图形取自 [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0)。 |
+| 评级及介质标志 | `esrb.svg` 取自 Rockstar 网站，参见 [ESRB 游戏评级页](https://www.esrb.org/ratings/41627/grand-theft-auto-vi/)。[Ultra HD Blu-ray 标志](https://commons.wikimedia.org/wiki/File:Ultra_HD_Blu-ray_(logo).svg) 来自 Wikimedia Commons，编辑器中以白色显示。实际标签按 DVD-R 尺寸设计。 |
+| 实碟照片与文字 | [GTA V 北美版 PS5 实碟照片](https://shop.app/products/8061741695075/grand-theft-auto-v-sony-playstation-5-ps5-2022-disc-only?variantId=44347492597859) 用于对照标志位置、三行版权字及底部五行小字。照片保存在 `assets/5View.png`，未嵌入成品。环形文字中的 “Manufactured in China.” 为自行修改，未核实实际产地。 |
