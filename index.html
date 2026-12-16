@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Disc Studio · Grand Theft Auto VI</title>
+<link rel="stylesheet" href="src/style.css">
+<header><i></i><b>Disc Studio</b><small> /　GTA VI</small><div class="grow"></div>
+<button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button>
+<button onclick="pick('load')">打开</button><button onclick="save()">保存项目</button>
+<select id="format"><option>PNG</option><option>A4 PDF</option><option>圆盘 PDF</option><option>SVG</option><option>校准 PDF</option></select><button class="hot" id="out">导出 ↓</button></header>
+<main><aside><div id="tabs"></div><section><h3>图层 <span id="count"></span></h3><div class="row"><button onclick="addText()">＋ 文字</button><button onclick="pick('import')">＋ 图片</button></div><div id="layers"></div>
+<div class="row"><button onclick="move(1)">上移</button><button onclick="move(-1)">下移</button><button onclick="copyLayer()">复制</button><button onclick="removeLayer()">删除</button></div></section>
+<section><h3>素材库 <small>点击添加</small></h3><div id="library"></div></section></aside>
+<article><nav><label><input id="guide" type="checkbox">安全区</label><label><input id="bleed" type="checkbox">裁切与出血</label><label><input id="sheet" type="checkbox">A4 预览</label><div class="grow"></div><button id="minus">−</button><button id="fit">适合窗口</button><button id="plus">＋</button></nav>
+<div id="stage"><div id="canvas"></div></div><footer id="status"></footer></article>
+<aside><section id="props"></section><section id="settings"></section><section id="layout"></section></aside></main>
+<input hidden type="file" id="load" accept=".json"><input hidden type="file" id="import" accept="image/*" multiple>
+<script src="src/assets.js"></script><script src="src/pdf-lib.min.js"></script><script src="src/app.js"></script></html>
